@@ -117,6 +117,6 @@ module.exports = {
         if (contentLower === 'ê') message.reply('ê cái gì mà ê 😡');
         if (contentLower === 'tick') message.reply('tạo ticket ở đây <#1501567490679898244>🎟️');
         if (contentLower === 'bot ngu') message.reply('cảm ơn đã khen');
-        if (contentLower === 'svv' message.reply('https://www.roblox.com/share?code=450737c6c5633442a2e245711a69975c&type=Server');
+        if (contentLower === 'svv') message.reply('https://www.roblox.com/share?code=450737c6c5633442a2e245711a69975c&type=Server');
     }
 };
