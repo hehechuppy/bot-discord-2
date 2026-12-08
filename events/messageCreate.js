@@ -116,5 +116,6 @@ module.exports = {
         if (contentLower === 'cảm ơn') message.channel.send(`Không có gì đâu ${message.author.username}!`);
         if (contentLower === 'ê') message.reply('ê cái gì mà ê 😡');
         if (contentLower === 'tick') message.reply('tạo ticket ở đây <#1501567490679898244>🎟️');
+        if (contentLower === 'bot ngu' message.reply('cảm ơn đã khen');
     }
 };
