@@ -1,4 +1,4 @@
-const { EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+const { EmbedBuilder, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 
 const afkMap = new Map();
 
@@ -66,8 +66,8 @@ module.exports = {
         // --- LỆNH .lock VÀ .unlock (KHÓA TOÀN BỘ ROLE KÊNH CHAT) ---
         if (contentLower.startsWith('.lock') || contentLower.startsWith('.unlock')) {
             const allowedRoleIds = [
-                '1420260959913775155', 
-                '1420753551587807353', 
+                '1420260959913775155',
+                '1420753551587807353',
                 '1420262154271199283'
             ];
 
@@ -81,7 +81,7 @@ module.exports = {
                 return message.reply({ content: '🚫 Bạn cần có quyền Administrator hoặc Role Admin để dùng lệnh này!' });
             }
 
-            const rolesToUpdate = message.guild.roles.cache.filter(role => 
+            const rolesToUpdate = message.guild.roles.cache.filter(role =>
                 !role.permissions.has(PermissionFlagsBits.Administrator)
             );
 
@@ -108,6 +108,37 @@ module.exports = {
                     return message.reply({ content: '❌ Không thể mở khóa kênh này! Kiểm tra lại quyền của Bot.' });
                 }
             }
+        }
+
+        // --- LỆNH .av (HIỂN THỊ AVATAR SERVER) ---
+        if (contentLower === '.av' || contentLower.startsWith('.av ')) {
+            const targetMember = message.mentions.members.first() || message.member;
+            if (!targetMember) return;
+
+            const user = targetMember.user;
+
+            const serverAvatar = targetMember.avatarURL({ size: 1024, extension: 'png' })
+                || user.displayAvatarURL({ size: 1024, extension: 'png' });
+
+            const userAvatar = user.displayAvatarURL({ size: 1024, extension: 'png' });
+
+            const embed = new EmbedBuilder()
+                .setColor(0x5865F2)
+                .setTitle(`@${user.username}'s server avatar`)
+                .setImage(serverAvatar);
+
+            const row = new ActionRowBuilder().addComponents(
+                new ButtonBuilder()
+                    .setLabel('User avatar')
+                    .setStyle(ButtonStyle.Link)
+                    .setURL(userAvatar),
+                new ButtonBuilder()
+                    .setLabel('Download avatar')
+                    .setStyle(ButtonStyle.Link)
+                    .setURL(serverAvatar)
+            );
+
+            return message.reply({ embeds: [embed], components: [row] });
         }
 
         // Câu thoại tự động
